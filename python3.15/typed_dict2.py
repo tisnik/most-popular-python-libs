@@ -15,3 +15,5 @@ u1: User = {
         }
 
 print(type(u1))
+print()
+print(u1)
