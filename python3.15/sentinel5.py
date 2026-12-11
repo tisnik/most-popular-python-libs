@@ -8,4 +8,5 @@ def login(x = NOBODY):
 login(42)
 login("ROOT")
 login(NOBODY)
+login(None)
 login()
