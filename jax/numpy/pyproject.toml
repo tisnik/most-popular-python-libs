@@ -1,0 +1,9 @@
+[project]
+name = "jax-examples"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "jax>=0.12.1",
+]
