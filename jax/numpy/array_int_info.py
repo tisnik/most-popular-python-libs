@@ -10,7 +10,7 @@ def array_info(arr):
     print()
 
 
-a = np.array([0, 1, 2, 3], dtype='?')
+a = np.array([0, 1, 2, 3], dtype="?")
 array_info(a)
 
 b = np.array([0, 1, 2, 3], dtype=np.int8)
