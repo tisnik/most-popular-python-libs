@@ -3,8 +3,11 @@ from math import sqrt, pi, inf
 import jax.numpy as np
 
 
-def array_as_bytes(arr):
-    print(arr.tobytes().hex(" "))
+def array_as_bytes(dtype, arr):
+    # pouze jméno typu bez uvedení balíčku
+    dtypes = str(dtype)
+    dtypes = dtypes[dtypes.rfind(".")+1:-2]
+    print(f"{dtypes:20}", arr.tobytes().hex(" "))
 
 
 lst = [0.0, 0.5, 1.0, -1.0, 2.0, sqrt(2), pi, inf]
@@ -25,4 +28,4 @@ dtypes = [
 
 for dtype in dtypes:
     a = np.array(lst, dtype=dtype)
-    array_as_bytes(a)
+    array_as_bytes(dtype, a)
