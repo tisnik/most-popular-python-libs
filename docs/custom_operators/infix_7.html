@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html;charset=utf-8">
+  <title>infix_7.py</title>
+  <link rel="stylesheet" href="pycco.css">
+</head>
+<body>
+<div id='container'>
+  <div id="background"></div>
+  <div class='section'>
+    <div class='docs'><h1>infix_7.py</h1></div>
+  </div>
+  <div class='clearall'>
+  <div class='section' id='section-0'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-0'>#</a>
+      </div>
+      <p>Vlastní infixové operátory v Pythonu</p>
+<ul>
+<li>třída Infix umožňující definici jakéhokoli binárního operátoru</li>
+<li>definice několika operátorů</li>
+<li>otestování nových operátorů</li>
+</ul>
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre><span></span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-1'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-1'>#</a>
+      </div>
+      
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre><span class="k">class</span><span class="w"> </span><span class="nc">Infix</span><span class="p">:</span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-2'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-2'>#</a>
+      </div>
+      
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">function</span> <span class="o">=</span> <span class="n">function</span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-3'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-3'>#</a>
+      </div>
+      
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre>    <span class="k">def</span><span class="w"> </span><span class="fm">__rlshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-4'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-4'>#</a>
+      </div>
+      <p>uzávěr</p>
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre>        <span class="k">return</span> <span class="n">Infix</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="o">=</span><span class="n">other</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-5'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-5'>#</a>
+      </div>
+      
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre>    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-6'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-6'>#</a>
+      </div>
+      <p>levá hodnota je již dostupná v uzávěru</p>
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="n">other</span><span class="p">)</span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-7'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-7'>#</a>
+      </div>
+      <p>operátor součinu</p>
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">"multiply:"</span><span class="p">)</span>
+
+<span class="n">x</span><span class="o">=</span><span class="n">Infix</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">:</span> <span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">&lt;&lt;</span><span class="n">x</span><span class="o">&gt;&gt;</span> <span class="mi">4</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-8'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-8'>#</a>
+      </div>
+      <p>operátor testu typu hodnoty</p>
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">"'is a' and 'instance of':"</span><span class="p">)</span>
+<span class="n">isa</span><span class="o">=</span><span class="n">Infix</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="vm">__class__</span><span class="o">==</span><span class="n">y</span><span class="o">.</span><span class="vm">__class__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span> <span class="o">&lt;&lt;</span><span class="n">isa</span><span class="o">&gt;&gt;</span> <span class="p">[])</span></pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+  <div class='section' id='section-9'>
+    <div class='docs'>
+      <div class='octowrap'>
+        <a class='octothorpe' href='#section-9'>#</a>
+      </div>
+      <p>operátor testu, zda je hodnota instancí třídy</p>
+    </div>
+    <div class='code'>
+      <div class="highlight"><pre><span class="n">instance_of</span><span class="o">=</span><span class="n">Infix</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span><span class="n">instance_of</span><span class="o">&gt;&gt;</span> <span class="nb">int</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span><span class="n">instance_of</span><span class="o">&gt;&gt;</span> <span class="nb">str</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"foo"</span> <span class="o">&lt;&lt;</span><span class="n">instance_of</span><span class="o">&gt;&gt;</span> <span class="nb">str</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span><span class="n">instance_of</span><span class="o">&gt;&gt;</span> <span class="nb">int</span> <span class="ow">and</span> <span class="s2">"foo"</span> <span class="o">&lt;&lt;</span><span class="n">instance_of</span><span class="o">&gt;&gt;</span> <span class="nb">str</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"has attr:"</span><span class="p">)</span>
+<span class="n">has_attr</span><span class="o">=</span><span class="n">Infix</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">:</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span> <span class="o">&lt;&lt;</span><span class="n">has_attr</span><span class="o">&gt;&gt;</span> <span class="s2">"tolower"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span> <span class="o">&lt;&lt;</span><span class="n">has_attr</span><span class="o">&gt;&gt;</span> <span class="s2">"tolowercase"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span> <span class="o">&lt;&lt;</span><span class="n">has_attr</span><span class="o">&gt;&gt;</span> <span class="s2">"lower"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span> <span class="o">&lt;&lt;</span><span class="n">has_attr</span><span class="o">&gt;&gt;</span> <span class="s2">"__doc__"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"has method:"</span><span class="p">)</span>
+<span class="n">has_method</span><span class="o">=</span><span class="n">Infix</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">:</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="kc">None</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span> <span class="o">&lt;&lt;</span><span class="n">has_method</span><span class="o">&gt;&gt;</span> <span class="s2">"tolower"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span> <span class="o">&lt;&lt;</span><span class="n">has_method</span><span class="o">&gt;&gt;</span> <span class="s2">"tolowercase"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span> <span class="o">&lt;&lt;</span><span class="n">has_method</span><span class="o">&gt;&gt;</span> <span class="s2">"lower"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span> <span class="o">&lt;&lt;</span><span class="n">has_method</span><span class="o">&gt;&gt;</span> <span class="s2">"__doc__"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"is in:"</span><span class="p">)</span>
+<span class="n">is_in</span><span class="o">=</span><span class="n">Infix</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">:</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span><span class="n">is_in</span><span class="o">&gt;&gt;</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span><span class="s1">'one'</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span><span class="n">is_in</span><span class="o">&gt;&gt;</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span><span class="s1">'one'</span><span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gcd:"</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">gcd</span><span class="o">=</span><span class="n">Infix</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">12</span> <span class="o">&lt;&lt;</span><span class="n">gcd</span><span class="o">&gt;&gt;</span> <span class="mi">8</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"div:"</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">operator</span>
+
+<span class="n">div</span><span class="o">=</span><span class="n">Infix</span><span class="p">(</span><span class="n">operator</span><span class="o">.</span><span class="n">floordiv</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">&lt;&lt;</span><span class="n">div</span><span class="o">&gt;&gt;</span> <span class="p">(</span><span class="mi">4</span> <span class="o">&lt;&lt;</span><span class="n">div</span><span class="o">&gt;&gt;</span> <span class="mi">2</span><span class="p">))</span>
+
+</pre></div>
+    </div>
+  </div>
+  <div class='clearall'></div>
+</div>
+</body>
