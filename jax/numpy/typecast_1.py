@@ -1,5 +1,6 @@
 import jax.numpy as np
 
+# konverze polí, základní celočíselné varianty a běžné FP formáty
 
 def array_info(arr):
     print("content: ", arr)

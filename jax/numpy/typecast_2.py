@@ -2,6 +2,7 @@ from math import sqrt, pi, inf
 
 import jax.numpy as np
 
+# konverze polí z FP formátu do dalších celočíselných i FP formátů
 
 def array_info(arr):
     print("content: ", arr)
